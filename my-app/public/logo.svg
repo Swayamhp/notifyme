@@ -1,0 +1,35 @@
+<svg width="500" height="200" viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      /* Main Icon: Uses Accent color with a thick stroke to stand out */
+      .bubble-base { fill: #16476A; stroke: #3B9797; stroke-width: 2.5; }
+      
+      /* Internal lines: Using the Danger Red as a subtle detail */
+      .detail-lines { fill: #BF092F; }
+      
+      /* The notification dot: Bright Accent color to act as a "light" */
+      .alert-dot { fill: #3B9797; stroke: #132440; stroke-width: 2; }
+      
+      /* Main Text: Large, Bold Accent Teal (#3B9797) */
+      .text-notify { 
+        font-family: 'Arial Black', sans-serif; 
+        font-weight: 900; 
+        font-size: 64px; 
+        fill: #3B9797; 
+        letter-spacing: -1px;
+      }
+      
+      /* "me" text: Danger Red (#BF092F) to make the name memorable */
+      .text-me { fill: #BF092F; }
+    </style>
+  </defs>
+
+  <g transform="translate(20, 40) scale(1.4)">
+    <path class="bubble-base" d="M10,10 H60 C65,10 70,15 70,20 V50 C70,55 65,60 60,60 H30 L10,80 V60 H10 C5,60 0,55 0,50 V20 C0,15 5,10 10,10 Z" />
+    <circle class="alert-dot" cx="70" cy="15" r="10" />
+    <rect class="detail-lines" x="15" y="30" width="35" height="5" rx="2" />
+    <rect class="detail-lines" x="15" y="42" width="20" height="5" rx="2" />
+  </g>
+
+  <text x="140" y="125" class="text-notify">Notify<tspan class="text-me">me</tspan></text>
+</svg>

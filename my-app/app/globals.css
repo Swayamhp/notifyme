@@ -1,0 +1,19 @@
+@import "tailwindcss"; 
+@tailwind utilities;
+
+@theme {
+  --color-primary: #132440;
+  --color-secondary: #16476A;
+  --color-accent: #3B9797;
+  --color-danger: #BF092F;
+}
+
+:root{
+  margin:0;
+  padding:0;
+  
+}
+::-webkit-scrollbar{
+  width: 0px;
+}
+
