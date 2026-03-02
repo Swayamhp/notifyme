@@ -30,10 +30,10 @@ export async function streamController(req: Request, res: Response) {
 }
 export async function chatGroqController(req: Request, res: Response) {
   try {
-    const { message,type_ai } = req.body;
+    const { message, type_ai } = req.body;
     console.log(req.body);
     if (!message) return res.status(400).json({ error: "message is required" });
-    const chatCompletion = await aiService.chat_groq(message,type_ai);
+    const chatCompletion = await aiService.chat_groq(JSON.stringify(message), type_ai);
     return res.json({ reply: chatCompletion });
   } catch (err) {
     console.error(err);

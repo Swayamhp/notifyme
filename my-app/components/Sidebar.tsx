@@ -13,7 +13,7 @@ interface SidebarProps {
 const menuItems = [
   { name: 'Overview', href: '/dashboard', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3' },
   { name: 'Track', href: '/dashboard/track', icon: 'M4 6h16M4 10h10M4 14h7' },
-  { name: 'My Trackings', href: '/alerts', icon: 'M12 9v2m0 4h.01M10.29 3.86l-7.87 13.6A1 1 0 003.29 19h17.42a1 1 0 00.87-1.54l-7.87-13.6a1 1 0 00-1.74 0z' },
+  { name: 'My Trackings', href: '/dashboard/my_tracking', icon: 'M12 9v2m0 4h.01M10.29 3.86l-7.87 13.6A1 1 0 003.29 19h17.42a1 1 0 00.87-1.54l-7.87-13.6a1 1 0 00-1.74 0z' },
   { name: 'Sources', href: '/sources', icon: 'M5 3h14M5 3v18m14-18v18M3 21h18' },
   { name: 'Settings', href: '/settings', icon: 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0' },
 ]
@@ -22,7 +22,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const pathname = usePathname()
 
   return (
-    <aside className={`fixed inset-y-0 left-0 z-50 w-64 transform bg-primary text-white transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+    <aside className={`fixed inset-y-0 left-0 z-50 w-45 transform bg-primary text-white transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}>
 
       {/* Logo */}
       <div className="flex h-16 items-center justify-between border-b border-secondary px-6">

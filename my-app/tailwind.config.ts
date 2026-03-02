@@ -11,10 +11,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#132440',
-        secondary: '#16476A',
-        accent: '#3B9797',
-        danger: '#BF092F',
+    primary:   '#132440',
+secondary: '#16476A',
+accent:    '#3B9797',
+danger:    '#BF092F',
+
+
+
       }
     }
   },

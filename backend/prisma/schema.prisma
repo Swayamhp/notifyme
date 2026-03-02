@@ -15,8 +15,8 @@ model User {
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
   isEmailVerified Boolean      @default(false)
-
   details         UserDetails?
+  trackElements   TrackElement[]
 }
 
 model UserDetails {
@@ -29,6 +29,20 @@ model UserDetails {
   updatedAt DateTime @updatedAt
 
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+model TrackElement {
+  id         String   @id @default(uuid())
+  userId     String
+  aiInfo     Json?
+  rawEle     Json?
+  hostUrl    String?
+  websiteImage String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, hostUrl])
+
 }
 
 enum AuthProvider {

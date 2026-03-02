@@ -1,7 +1,7 @@
 import { llm } from "../config/llm";
 import Groq from "groq-sdk";
 import { groq } from "../config/llm";
-import { aiPromptWebsiteAnalyze,aiPromptAireccommends } from "../utils/aiPrompts";
+import AiPrompt from "../utils/aiPrompts";
 
 export class AiService {
   private systemPrompt = `
@@ -43,22 +43,23 @@ Do not summarize the page; only focus on discoverable tracking signals.
   }
 
 
-async chat_groq(message: string,ai_type:string): Promise<string> {
-  const chatCompletion = await getGroqChatCompletion(message,ai_type);
-  // Print the completion returned by the LLM.
-  console.log(chatCompletion.choices[0]?.message?.content || "");
-  return chatCompletion.choices[0]?.message?.content || "";
-}
+  async chat_groq(message: string, ai_type: string): Promise<string> {
+    const chatCompletion = await getGroqChatCompletion(message, ai_type);
+    // Print the completion returned by the LLM.
+    console.log(chatCompletion.choices[0]?.message?.content || "");
+    return chatCompletion.choices[0]?.message?.content || "";
+  }
 
 
 
 }
-async function getGroqChatCompletion(message: string,ai_type:string) {
+const prompts = new AiPrompt();
+async function getGroqChatCompletion(message: string, ai_type: string) {
   return groq.chat.completions.create({
     messages: [
       {
-    role: "system",
-content: ai_type=="ai_chat"?aiPromptWebsiteAnalyze.trim():aiPromptAireccommends.trim()
+        role: "system",
+        content: prompts.getPrompt(ai_type)
       },
       {
         role: "user",

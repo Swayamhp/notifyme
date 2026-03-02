@@ -1,18 +1,18 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { 
-  Search, 
-  CheckCircle, 
-  XCircle, 
-  Settings, 
-  Clock, 
-  AlertCircle, 
-  Link, 
-  ChevronRight, 
-  Copy, 
-  Zap, 
-  BarChart, 
+import {
+  Search,
+  CheckCircle,
+  XCircle,
+  Settings,
+  Clock,
+  AlertCircle,
+  Link,
+  ChevronRight,
+  Copy,
+  Zap,
+  BarChart,
   Eye,
   Save,
   RefreshCw,
@@ -86,7 +86,7 @@ export default function TrackingPage() {
     setLoading(true)
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 2000))
-    
+
     const analysis: AiAnalysis = {
       features: initialFeatures,
       recommendations: [
@@ -97,7 +97,7 @@ export default function TrackingPage() {
       ],
       confidence: 87
     }
-    
+
     setAiAnalysis(analysis)
     setLoading(false)
     setVerificationStep(2)
@@ -108,7 +108,7 @@ export default function TrackingPage() {
     if (aiAnalysis) {
       setAiAnalysis({
         ...aiAnalysis,
-        features: aiAnalysis.features.map(feature => 
+        features: aiAnalysis.features.map(feature =>
           feature.id === id ? { ...feature, selected: !feature.selected } : feature
         )
       })
@@ -120,12 +120,12 @@ export default function TrackingPage() {
     setVerificationLoading(true)
     // Simulate verification process
     await new Promise(resolve => setTimeout(resolve, 1500))
-    
+
     const success = userNotes.length > 10 // Simple validation
     setVerificationResult(success)
     setVerificationStep(3)
     setVerificationLoading(false)
-    
+
     if (success) {
       setTrackingActive(true)
     }
@@ -187,7 +187,6 @@ export default function TrackingPage() {
             </div>
             <div className="flex items-center gap-4">
               <button
-                onClick={() => document.getElementById('settings-modal')?.showModal()}
                 className="bg-secondary/50 hover:bg-secondary/70 backdrop-blur-sm rounded-xl p-3 border border-accent/20 transition-all"
               >
                 <Settings className="w-5 h-5" />
@@ -212,7 +211,7 @@ export default function TrackingPage() {
                 <span className="text-sm mt-2">Enter URL</span>
               </div>
               <div className={`w-24 h-1 mx-4 ${verificationStep >= 2 ? 'bg-accent' : 'bg-secondary/50'}`}></div>
-              
+
               {/* Step 2 */}
               <div className={`flex flex-col items-center ${verificationStep >= 2 ? 'text-accent' : 'text-gray-500'}`}>
                 <div className={`w-10 h-10 rounded-full flex items-center justify-center ${verificationStep >= 2 ? 'bg-accent' : 'bg-secondary/50'} border ${verificationStep >= 2 ? 'border-accent' : 'border-accent/20'}`}>
@@ -221,7 +220,7 @@ export default function TrackingPage() {
                 <span className="text-sm mt-2">AI Analysis</span>
               </div>
               <div className={`w-24 h-1 mx-4 ${verificationStep >= 3 ? 'bg-accent' : 'bg-secondary/50'}`}></div>
-              
+
               {/* Step 3 */}
               <div className={`flex flex-col items-center ${verificationStep >= 3 ? 'text-accent' : 'text-gray-500'}`}>
                 <div className={`w-10 h-10 rounded-full flex items-center justify-center ${verificationStep >= 3 ? 'bg-accent' : 'bg-secondary/50'} border ${verificationStep >= 3 ? 'border-accent' : 'border-accent/20'}`}>
@@ -237,7 +236,7 @@ export default function TrackingPage() {
         <div className="grid md:grid-cols-3 gap-6">
           {/* Left Column - URL Input & Settings */}
           <div className="md:col-span-1 space-y-6">
-          
+
 
             {/* Tracking Settings Preview */}
             <div className="bg-secondary/50 backdrop-blur-sm rounded-2xl p-6 border border-accent/20">
@@ -245,7 +244,7 @@ export default function TrackingPage() {
                 <Clock className="w-5 h-5" />
                 Tracking Settings
               </h3>
-              
+
               <div className="space-y-4">
                 <div className="space-y-2">
                   <div className="flex justify-between">
@@ -266,7 +265,7 @@ export default function TrackingPage() {
                 <div className="space-y-2">
                   <div className="flex justify-between">
                     <span className="text-gray-300">Privacy Mode</span>
-                    <div 
+                    <div
                       onClick={() => updateSetting('privacyMode', !settings.privacyMode)}
                       className={`w-12 h-6 rounded-full cursor-pointer transition-all ${settings.privacyMode ? 'bg-accent' : 'bg-primary border border-accent/30'}`}
                     >
@@ -448,7 +447,7 @@ export default function TrackingPage() {
                           {verificationResult ? 'Tracking Successfully Verified!' : 'Verification Failed'}
                         </h4>
                         <p className="text-gray-300 mt-1">
-                          {verificationResult 
+                          {verificationResult
                             ? 'Your tracking setup has been verified and is now active. The AI will begin collecting data according to your settings.'
                             : 'There was an issue with the verification. Please check your settings and try again.'}
                         </p>
@@ -568,7 +567,7 @@ export default function TrackingPage() {
                     <p className="font-medium">Privacy Mode</p>
                     <p className="text-sm text-gray-300">Anonymize user data</p>
                   </div>
-                  <div 
+                  <div
                     onClick={() => updateSetting('privacyMode', !settings.privacyMode)}
                     className={`w-12 h-6 rounded-full cursor-pointer transition-all ${settings.privacyMode ? 'bg-accent' : 'bg-primary border border-accent/30'}`}
                   >

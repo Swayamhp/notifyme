@@ -2,11 +2,52 @@
 @tailwind utilities;
 
 @theme {
+  /* Base Brand */
   --color-primary: #132440;
   --color-secondary: #16476A;
   --color-accent: #3B9797;
   --color-danger: #BF092F;
+
+  /* Background System */
+  --color-bg-main: #0F1A2E;
+  --color-bg-surface: #142C4A;
+  --color-bg-card: #162F4F;
+  --color-bg-muted: #0D1728;
+
+  /* Text Colors */
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #A5B4C7;
+  --color-text-muted: #6B8299;
+
+  /* Borders */
+  --color-border-light: rgba(255,255,255,0.08);
+  --color-border-default: rgba(255,255,255,0.12);
+  --color-border-strong: rgba(255,255,255,0.18);
+
+  /* Accent Variants */
+  --color-accent-light: #5FB5B5;
+  --color-accent-soft: rgba(59,151,151,0.15);
+  --color-accent-hover: #48A8A8;
+
+  /* Danger Variants */
+  --color-danger-light: #D93A5C;
+  --color-danger-soft: rgba(191,9,47,0.15);
+
+  /* Success / Info Extras */
+  --color-success: #2FBF84;
+  --color-warning: #D9A23A;
+  --color-info: #3A8ED9;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.12);
+  --shadow-md: 0 6px 16px rgba(0,0,0,0.18);
+  --shadow-lg: 0 10px 24px rgba(0,0,0,0.24);
+
+  /* Card */
+  --radius-card: 14px;
+  --radius-btn: 10px;
 }
+
 
 :root{
   margin:0;

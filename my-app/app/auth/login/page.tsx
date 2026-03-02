@@ -57,6 +57,7 @@ export default function LoginPage() {
       }
       //add the token to local storage and redirect to dashboard
       const data = await res.json();
+      console.log("Login response data:", data);
       localStorage.setItem("token", data.token);
 
       toast.success("Logged in!");

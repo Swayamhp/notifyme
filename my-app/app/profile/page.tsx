@@ -8,7 +8,8 @@ export default async function ProfilePage() {
   const cookieStore = await cookies()
   const token = cookieStore.get("access_token")?.value
 
-  const res = await fetch(`${base}/user/me`, {
+  const res = await fetch(`${base}/user/profile`, {
+    credentials: "include",
     headers: {
       Authorization: `Bearer ${token}`
     },
@@ -18,6 +19,7 @@ export default async function ProfilePage() {
   if (res.status === 401) redirect("/auth/login")
 
   const user = await res.json()
+  console.log(user);  
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary to-primary/90 text-white p-4 md:p-6">

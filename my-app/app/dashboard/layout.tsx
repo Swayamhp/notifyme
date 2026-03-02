@@ -5,6 +5,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const cookieStore = await cookies()
   const token = cookieStore.get("access_token")?.value
 
+  if (!token) {
+    return <div>Please log in to access the dashboard.</div>
+  }
+
   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/user/me`, {
     headers: { Authorization: `Bearer ${token}` },
     cache: "no-store"

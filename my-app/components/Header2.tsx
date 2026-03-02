@@ -20,7 +20,6 @@ export default  function Header({ onMenuClick,user }: HeaderProps) {
   const [showNotifications, setShowNotifications] = useState(false)
   const [showProfileMenu, setShowProfileMenu] = useState(false)
   const router = useRouter();
-
   const unreadCount = notifications.filter(n => !n.read).length
   const handleLogout = async () => {
     try {
