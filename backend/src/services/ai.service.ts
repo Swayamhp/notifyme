@@ -43,8 +43,12 @@ Do not summarize the page; only focus on discoverable tracking signals.
   }
 
 
-  async chat_groq(message: string, ai_type: string): Promise<string> {
-    const chatCompletion = await getGroqChatCompletion(message, ai_type);
+  async chat_groq(userInfo: any, jobInfo: any, ai_type: string): Promise<string> {
+    let chatCompletion;
+    if(ai_type === "job_matching"){
+      chatCompletion = await aiCompareJobDesc(userInfo, jobInfo);
+    }else 
+     chatCompletion = await getGroqChatCompletion(userInfo, ai_type);
     // Print the completion returned by the LLM.
     console.log(chatCompletion.choices[0]?.message?.content || "");
     return chatCompletion.choices[0]?.message?.content || "";
@@ -68,5 +72,33 @@ async function getGroqChatCompletion(message: string, ai_type: string) {
     ],
     model: "openai/gpt-oss-20b",
   });
+}
+async function aiCompareJobDesc(userInfo: any, jobInfo: any){
+  return groq.chat.completions.create({
+    messages:[
+      {
+        role:"system",
+        content:`
+        You are expert in matching job description with user skills , 
+        you will be given job description and user information 
+        where you need to give like this object
+        {
+          matching: "29%",  // percentage of matching
+          skills_matched: [],  // skills matched
+          skills_not_matched: [],  // skills not matched
+          eligibility_status: "eligible",  // eligible or not
+          salary: "50000",  // salary
+          experience: "1 year"  // experience
+        
+       }`
+      },
+      {
+        role:"user",
+        content:`This is user information ${JSON.stringify(userInfo)} and this is job information ${JSON.stringify(jobInfo)}`
+      }
+
+    ], model:"openai/gpt-oss-20b"
+  })
+
 }
 export const aiService = new AiService();

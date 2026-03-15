@@ -16,7 +16,7 @@ model User {
   updatedAt       DateTime      @updatedAt
   isEmailVerified Boolean      @default(false)
   details         UserDetails?
-  trackElements   TrackElement[]
+  jobProfile      UserJobProfile?
 }
 
 model UserDetails {
@@ -30,18 +30,35 @@ model UserDetails {
 
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
-model TrackElement {
-  id         String   @id @default(uuid())
-  userId     String
-  aiInfo     Json?
-  rawEle     Json?
-  hostUrl    String?
-  websiteImage String?
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@index([userId, hostUrl])
+model UserJobProfile {
+  id            String   @id @default(uuid())
+  userId        String @unique
+  
+  fullName      String
+  email         String   @unique
+  phone         String?
+  location      String?
+
+  linkedin      String?
+  github        String?
+  portfolio     String?
+
+  skills        String[]
+
+  experiences   Json?
+  education     Json?
+  projects      Json?
+  certifications Json?
+
+  resumeUrl     String?
+  coverLetter   String?
+
+  jobPreferences Json?
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+    user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
 }
 

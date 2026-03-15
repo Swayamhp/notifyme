@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-//contain only unique data
+
+// In-memory store for unique jobs during dev
 let jobs: any[] = [];
 
 const CORS_HEADERS = {
@@ -18,16 +19,22 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
 
     console.log("Received job data:", body);
-    jobs.push(body);
 
-    // Example: store in DB or process
-    // await db.jobs.create(body);
+    const incomingJobs = Array.isArray(body.jobs) ? body.jobs : [];
+
+    // Merge new jobs into in-memory store, keeping them unique by jobId
+    for (const job of incomingJobs) {
+      const exists = jobs.some((storedJob) => storedJob.jobId === job.jobId);
+      if (!exists) {
+        jobs.push(job);
+      }
+    }
 
     return NextResponse.json(
       {
         success: true,
         message: "Job received successfully",
-        data: body,
+        data: incomingJobs[0] ?? null,
       },
       { headers: CORS_HEADERS }  // ← CORS on success response too
     );

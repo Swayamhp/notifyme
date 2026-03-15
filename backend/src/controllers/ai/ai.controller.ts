@@ -40,3 +40,14 @@ export async function chatGroqController(req: Request, res: Response) {
     return res.status(500).json({ error: "AI Groq chat failed" });
   }
 }
+export async function compareDescriptionAndResume(req:Request,res:Response){
+  try{
+    const {userInfo,jobInfo,ai_type} = req.body;
+    if(!userInfo || !jobInfo) return res.status(400).json({error:"User info and job info are required"});
+    const matchingPercentage = await aiService.chat_groq(userInfo,jobInfo,ai_type);
+    return res.json({reply:matchingPercentage});
+
+  }catch(err){
+    return res.status(500).json({error:"Matching error"});
+  }
+}

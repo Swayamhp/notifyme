@@ -51,4 +51,20 @@ export class UserService {
       });
     }
   }
+   async getUserProfileById(userId: string) {
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+      include: { details: true }
+    });
+    if (!user) throw new Error("User not found");
+
+    return {
+         id: user.id,
+      email: user.email,
+      createdAt: user.createdAt,
+      isEmailVerified: user.isEmailVerified,
+      authProvider: user.authProvider,
+      details: user.details || null
+    };
+  }
 }

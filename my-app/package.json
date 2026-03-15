@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@heroicons/react": "^2.2.0",
     "@svgr/webpack": "^8.1.0",
     "framer-motion": "^12.26.2",
     "https-proxy-agent": "^7.0.6",
