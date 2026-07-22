@@ -2,6 +2,7 @@
 import "./globals.css";
 import { DM_Sans } from "next/font/google";
 import { Toaster } from "react-hot-toast";
+import { AuthProvider } from "@/lib/auth-context";
 
 
 const dmSans = DM_Sans({
@@ -17,8 +18,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={dmSans.className}
-      >{children}
-      <Toaster position="bottom-right" />
+      >
+        <AuthProvider>
+          {children}
+        </AuthProvider>
+        <Toaster position="bottom-right" />
       </body>
     </html>
   );

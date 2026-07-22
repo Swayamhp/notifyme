@@ -1,19 +1,25 @@
-import React from 'react';
+"use client";
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
 interface GoogleButtonProps {
-  onClick: () => void;
+  onClick?: () => void;
 }
 
 const GoogleSignUpButton = ({ onClick }: GoogleButtonProps) => {
+  const handleGoogleSignUp = () => {
+    window.location.href = `${API_URL}/auth/google`;
+  };
+
   return (
     <button
-      onClick={onClick}
+      onClick={onClick || handleGoogleSignUp}
       className="flex cursor-pointer items-center justify-center gap-3 w-full max-w-sm px-4 py-2.5 
                  bg-white border border-gray-300 rounded-lg shadow-sm 
                  hover:bg-gray-50 hover:shadow-md active:scale-[0.98] 
                  transition-all duration-200 focus:outline-none focus:ring-2 
                  focus:ring-offset-2 focus:ring-[#4285F4]"
     >
-      {/* Official Google G Logo */}
       <svg
         className="w-5 h-5"
         viewBox="0 0 24 24"

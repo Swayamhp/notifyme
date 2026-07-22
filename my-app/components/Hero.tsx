@@ -2,7 +2,7 @@ export default function Hero() {
   return (
     <section className="text-center leading-relaxed text-white px-6 py-20 bg-gradient-to-b from-secondary to-primary h-[90vh]">
       <h2 className="text-5xl font-bold mb-4">
-        Apply Job with Ai<br />Seamlessly.
+        Track Websites<br />Seamlessly.
       </h2>
 
       <p className="max-w-xl mx-auto opacity-90 mb-8">

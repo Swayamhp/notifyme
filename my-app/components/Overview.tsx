@@ -206,7 +206,15 @@ export default function Page() {
     }
 
   }
-  
+  const ApplySocketConnection = (JobUrl:any) => {
+    // Get the id from this url https://www.linkedin.com/jobs/search/?currentJobId=4383671798&keywords=Java%20developer
+    const jobId = JobUrl.split("currentJobId=")[1].split("&")[0];
+    const newUrl = `https://www.linkedin.com/jobs/view/${jobId}`;
+    console.log("ApplySocketConnection");
+    (window as any).chrome.runtime.sendMessage(EXTENSION_ID, { type: "TEST_CLICK", keyword: "software engineer", ping: true });
+    (window as any).chrome.runtime.sendMessage(EXTENSION_ID, { type: "GIVE_PAGE_DATA_TO_BACKEND", keyword:newUrl, ping: true }); 
+  }
+
 
   return (
     <div
@@ -284,6 +292,64 @@ export default function Page() {
             }}
           >
             Search & Scrape
+          </button>
+
+          <button
+            onClick={() => {
+              const chromeRuntime = (window as any)?.chrome?.runtime;
+              if (!chromeRuntime?.id) return;
+              chromeRuntime.sendMessage(
+                EXTENSION_ID,
+                { type: "OPEN_SELECTOR_MODAL", ping: true },
+                (response: any) => {
+                  if (chromeRuntime.lastError) {
+                    console.error("Unable to request selector modal:", chromeRuntime.lastError.message);
+                    return;
+                  }
+                  if (response?.success) {
+                    setStatus("✅ Selector modal opened in LinkedIn tab");
+                  }
+                }
+              );
+            }}
+            className="px-6 py-3 font-medium transition"
+            style={{
+              background: "#1e88e5",
+              color: "white",
+              borderRadius: "var(--radius-btn)",
+              boxShadow: "var(--shadow-sm)"
+            }}
+          >
+            Open selector modal
+          </button>
+          <button
+            onClick={() => {
+              const chromeRuntime = (window as any)?.chrome?.runtime;
+              if (!chromeRuntime?.id) return;
+              chromeRuntime.sendMessage(
+                EXTENSION_ID,
+                { type: "AI_FILL_EASY_APPLY", ping: true },
+                (response: any) => {
+                  if (chromeRuntime.lastError) {
+                    console.error("Unable to request form auto-fill:", chromeRuntime.lastError.message);
+                    return;
+                  }
+                  if (response?.success) {
+                    setStatus("✅ Auto fill triggered; check LinkedIn tab for progress.");
+                    console.log("Auto-fill log:", response.log);
+                  }
+                }
+              );
+            }}
+            className="px-6 py-3 font-medium transition"
+            style={{
+              background: "#2e7d32",
+              color: "white",
+              borderRadius: "var(--radius-btn)",
+              boxShadow: "var(--shadow-sm)"
+            }}
+          >
+            Auto-fill easy apply
           </button>
 
         </div>
@@ -501,7 +567,7 @@ export default function Page() {
                         </div>
                       ) : (
                         <button
-                          onClick={() => applyJob(job.jobId)}
+                          onClick={() =>ApplySocketConnection(job.url)}
                           className="px-5 py-2 text-sm font-medium transition"
                           style={{
                             background: "var(--color-accent)",

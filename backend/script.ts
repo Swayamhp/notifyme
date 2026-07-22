@@ -10,6 +10,8 @@ import trackJobRoutes from './src/routes/track_job.routes'
 import { WebSocketServer } from 'ws';
 import { init } from 'groq-sdk/_shims';
 import setupAgentSocket from './src/websocket/agent.socket';
+import "dotenv/config";
+
 const app = express();
 app.use(cookieParser());
 app.use(express.json());
@@ -19,6 +21,7 @@ app.use(cors({
    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
 }));
+
 //Creating server 
 const server = http.createServer(app);
 
@@ -34,7 +37,7 @@ app.use('/api',authRoutes);
 app.use('/api',userRoutes);
 app.use('/api',aiRoutes);
 app.use('/api',trackJobRoutes);
-app.listen(3000, () => {
+server.listen(3000, () => {
   console.log('Server is running on http://localhost:3000');
 });
 

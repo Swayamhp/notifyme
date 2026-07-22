@@ -68,9 +68,6 @@ export default function LoginPage() {
       setLoading(false);
     }
   }
-  function handleGoogleLogin() {
-    window.location.href = `${process.env.NEXT_PUBLIC_API_URL}/auth/google`;
-  }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-primary px-4">
@@ -118,7 +115,7 @@ export default function LoginPage() {
         >
           {loading ? "Signing in..." : "Login"}
         </button>
-        <GoogleLoginButton onClick={handleGoogleLogin} />
+        <GoogleLoginButton />
 
         <p className="text-sm text-white/70 text-center">
           Don't have an account?{" "}

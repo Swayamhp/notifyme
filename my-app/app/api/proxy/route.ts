@@ -16,18 +16,10 @@ export async function GET(req: Request) {
 
   const res = await fetch(target.toString(), {
     headers: {
-  "User-Agent": UA,
-  "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
-  "Accept-Language": "en-US,en;q=0.9",
-  "Accept-Encoding": "gzip, deflate, br",
-  "Connection": "keep-alive",
-  "Upgrade-Insecure-Requests": "1",
-  "Sec-Fetch-Dest": "document",
-  "Sec-Fetch-Mode": "navigate",
-  "Sec-Fetch-Site": "none",
-  "Sec-Fetch-User": "?1",
-  "Cache-Control": "max-age=0"
-} 
+      "User-Agent": UA,
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+      "Accept-Language": "en-US,en;q=0.9",
+    },
   });
 
   const contentType = res.headers.get("Content-Type") || "";
@@ -35,28 +27,24 @@ export async function GET(req: Request) {
   if (!contentType.includes("text/html")) {
     const buffer = await res.arrayBuffer();
     return new NextResponse(buffer, {
-      headers: {
-        "Content-Type": contentType
-      }
+      headers: { "Content-Type": contentType },
     });
   }
 
   let html = await res.text();
 
-  html = html.replace(/<script[^>]*>[\s\S]*?<\/script>/gi, "");
+  // Strip security headers that block iframe embedding
+  const responseHeaders = new Headers();
+  responseHeaders.set("Content-Type", "text/html; charset=utf-8");
+  responseHeaders.set("X-Frame-Options", "ALLOWALL");
 
-  html = html.replace(/(href|src)="([^"]+)"/g, (match, attr, link) => {
-    try {
-      const resolved = new URL(link, target.origin).toString();
-      return `${attr}="/api/proxy?url=${encodeURIComponent(resolved)}&mobile=${isMobile ? 1 : 0}"`;
-    } catch {
-      return match;
-    }
-  });
+  // Inject <base> tag so relative URLs resolve against the original site
+  // This avoids needing to rewrite every href/src manually
+  const baseTag = `<base href="${target.origin}">`;
+  html = html.replace("<head>", `<head>${baseTag}`);
+  html = html.replace("<HEAD>", `<HEAD>${baseTag}`);
 
   return new NextResponse(html, {
-    headers: {
-      "Content-Type": "text/html; charset=utf-8"
-    }
+    headers: responseHeaders,
   });
 }

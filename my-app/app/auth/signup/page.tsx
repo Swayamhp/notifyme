@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import toast from "react-hot-toast";
-import GoogleSignUpButton from "@/components/ui/GoogleSigninButton";
+import GoogleSignUpButton from "@/components/ui/GoogleSignupButton";
 import { useRouter } from "next/navigation";
 
 
@@ -78,13 +78,6 @@ export default function SignupPage() {
       setLoading(false);
     }
   }
-  async function handleGoogleSignup() {
-    try {
-      window.location.href = `${process.env.NEXT_PUBLIC_API_URL}/auth/google`;
-    } catch (err) {
-      toast.error("Google signup failed");
-    }
-  }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-primary px-4">
@@ -140,7 +133,7 @@ export default function SignupPage() {
         >
           {loading ? "Creating..." : "Sign Up"}
         </button>
-        <GoogleSignUpButton onClick={handleGoogleSignup} />
+        <GoogleSignUpButton />
 
         <p className="text-sm text-white/70 text-center">
           Already have an account?{" "}

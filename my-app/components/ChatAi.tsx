@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react"
 import ReactMarkdown from "react-markdown"
-import remarkGfm from 'remark-gfm'; // Import the plugin
+import remarkGfm from 'remark-gfm'
+import { AiService } from "@/lib/ai-service"
 
 export default function AiChat({ url, urlState }: { url: string, urlState:string}) {
   const [messages, setMessages] = useState<{ role: "user" | "ai", text: string }[]>([])
@@ -10,16 +11,15 @@ export default function AiChat({ url, urlState }: { url: string, urlState:string
   const [loading, setLoading] = useState(false)
   const [text, setText] = useState("")
   const scrollRef = useRef<HTMLDivElement>(null)
-
-  // FIX: replace normal variable with state to trigger re-render
   const [aiTextFromGroq, setAiTextFromGroq] = useState("")
+  const aiServiceRef = useRef(new AiService())
 
   type ChatMessage = {
     role: "user" | "ai"
     text: string
   }
 
-  const sendMessage = async (message: string,type_ai:string) => {
+  const sendMessage = async (message: string, type_ai: string) => {
     if (!message.trim()) return
 
     const userMsg: ChatMessage = { role: "user", text: message }
@@ -28,44 +28,21 @@ export default function AiChat({ url, urlState }: { url: string, urlState:string
     setText("")
     setLoading(true)
 
-    // const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/ai/stream`, {
-    //   method: "POST",
-    //   headers: { "Content-Type": "application/json" },
-    //   body: JSON.stringify({ message })
-    // })
-
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/ai/chat-groq`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message,type_ai })
-    })
-
-    if (!res.body) return setLoading(false)
-
-    const textFromAi = await res.json()
-    console.log("text from ai", textFromAi)
-
-    // FIX: store markdown in state so ReactMarkdown renders it
-    setAiTextFromGroq(textFromAi.reply)
-
-    // const reader = res.body.getReader()
-    // const decoder = new TextDecoder()
-    let aiText = ""
-
-    // while (true) {
-    //   const { value, done } = await reader.read()
-    //   if (done) break
-    //   aiText += decoder.decode(value)
-    //   setText(aiText)
-    //   scrollToBottom()
-    // }
-
-    // setMessages(prev => [...prev, { role: "ai", text: aiText }])
-
-    setMessages(prev => [...prev, { role: "ai", text: textFromAi.reply }])
-
-    setLoading(false)
-    scrollToBottom()
+    try {
+      const aiService = aiServiceRef.current
+      const textFromAi = await aiService.chatGroq(message, type_ai)
+      
+      console.log("text from ai", textFromAi)
+      setAiTextFromGroq(textFromAi)
+      setMessages(prev => [...prev, { role: "ai", text: textFromAi }])
+    } catch (err) {
+      console.error("AI Error:", err)
+      const errorMsg = "Failed to get AI response. Make sure NEXT_PUBLIC_GROQ_API_KEY is set."
+      setMessages(prev => [...prev, { role: "ai", text: errorMsg }])
+    } finally {
+      setLoading(false)
+      scrollToBottom()
+    }
   }
 
   const getPageData = async (url: string) => {
